@@ -5,6 +5,16 @@ Hello,
 A new Tokimeki CLI binary for Linux amd64 is available. This build contains
 the following command-line updates:
 
+* Forward coordinator environment variables to compute jobs (v0.9.0).
+  With the v0.9.0 Python package, use
+    group.submit(train, cfg, env=["WANDB_API_KEY", "LD_LIBRARY_PATH"])
+  or env=True to capture the entire submitting environment. Captured values
+  are stored in the job metadata. Update runners before using this feature.
+
+* tokimeki ps shows full group names and lists running jobs by group
+  (v0.9.0). Each group's coordinator appears first, followed by compute
+  jobs in start-time order. Waiting jobs appear last, including with -a.
+
 * Update a running runner's binary without restarting it by hand (v0.8.0).
   Install the new tokimeki binary with mv or install (not cp, which fails
   with "Text file busy"), then:

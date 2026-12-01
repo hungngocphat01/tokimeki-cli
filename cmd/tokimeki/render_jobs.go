@@ -48,7 +48,7 @@ func printPS(out io.Writer, jobs []client.Job) error {
 			cells = append(cells, strconv.Itoa(job.Priority))
 		}
 		cells = append(cells,
-			psName(job),
+			dash(job.Name),
 			display.Truncate(psCommand(job), 40),
 			display.LocalTime(job.StartedAtNs),
 			psElapsed(job),
@@ -151,12 +151,38 @@ func jobList(jobs []client.Job) string {
 	return strings.Join(parts, ", ")
 }
 
-// psName renders the job's tag for the table, or "-" when unset.
-func psName(job client.Job) string {
-	if job.Name == "" {
-		return "-"
+// sortPS keeps the engine's order within the waiting and finished sections.
+func sortPS(jobs []client.Job) {
+	rank := func(job client.Job) int {
+		switch job.EffectiveStatus {
+		case protocol.StatusRunning:
+			return 0
+		case protocol.StatusQueued:
+			return 2
+		default:
+			return 1
+		}
 	}
-	return display.Truncate(job.Name, 16)
+	sort.SliceStable(jobs, func(i, j int) bool {
+		a, b := jobs[i], jobs[j]
+		if rank(a) != rank(b) {
+			return rank(a) < rank(b)
+		}
+		if a.EffectiveStatus != protocol.StatusRunning {
+			return false
+		}
+		if a.Name != b.Name {
+			return a.Name < b.Name
+		}
+		ac, bc := a.Kind == protocol.KindCoordinator, b.Kind == protocol.KindCoordinator
+		if ac != bc {
+			return ac
+		}
+		if a.StartedAtNs != b.StartedAtNs {
+			return a.StartedAtNs < b.StartedAtNs
+		}
+		return a.ID < b.ID
+	})
 }
 
 func psElapsed(job client.Job) string {

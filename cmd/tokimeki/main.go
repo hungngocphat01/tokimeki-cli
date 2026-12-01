@@ -267,6 +267,7 @@ func psCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			sortPS(jobs)
 			if asJSON {
 				return writeJSON(jobs)
 			}

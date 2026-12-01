@@ -95,43 +95,6 @@
     "elapsed_secs": 540
   },
   {
-    "job_id": "a0000006",
-    "execute": {
-      "abi": 2,
-      "type": "bash",
-      "label": "echo hi"
-    },
-    "kind": "compute",
-    "status": "queued",
-    "effective_status": "queued",
-    "exit_code": null,
-    "attempts": 1,
-    "queue_position": 1,
-    "submitted_at_ns": 1767614400000000000,
-    "elapsed_secs": 0
-  },
-  {
-    "job_id": "a0000007",
-    "worker_id": "w-gpu",
-    "execute": {
-      "abi": 2,
-      "type": "bash",
-      "label": "bash /x/y/z.sh"
-    },
-    "kind": "compute",
-    "name": "TrainB",
-    "status": "queued",
-    "effective_status": "queued",
-    "exit_code": null,
-    "priority": 2,
-    "cpus": 4,
-    "mem_mb": 8000,
-    "attempts": 1,
-    "queue_position": 2,
-    "submitted_at_ns": 1767614700000000000,
-    "elapsed_secs": 0
-  },
-  {
     "job_id": "c0000001",
     "worker_id": "w-multi",
     "execute": {
@@ -167,25 +130,6 @@
     "exit_code": null,
     "attempts": 1,
     "submitted_at_ns": 1767614950000000000,
-    "elapsed_secs": 0
-  },
-  {
-    "job_id": "c0000003",
-    "execute": {
-      "abi": 2,
-      "type": "bash",
-      "label": "python train.py --config r2.yaml"
-    },
-    "kind": "compute",
-    "parent": "c0000001",
-    "name": "exp",
-    "desc": "r2",
-    "status": "queued",
-    "effective_status": "queued",
-    "exit_code": null,
-    "attempts": 1,
-    "queue_position": 3,
-    "submitted_at_ns": 1767614960000000000,
     "elapsed_secs": 0
   },
   {
@@ -311,6 +255,62 @@
       "type": "ModuleNotFoundError",
       "message": "No module named 'evident'"
     }
+  },
+  {
+    "job_id": "a0000006",
+    "execute": {
+      "abi": 2,
+      "type": "bash",
+      "label": "echo hi"
+    },
+    "kind": "compute",
+    "status": "queued",
+    "effective_status": "queued",
+    "exit_code": null,
+    "attempts": 1,
+    "queue_position": 1,
+    "submitted_at_ns": 1767614400000000000,
+    "elapsed_secs": 0
+  },
+  {
+    "job_id": "a0000007",
+    "worker_id": "w-gpu",
+    "execute": {
+      "abi": 2,
+      "type": "bash",
+      "label": "bash /x/y/z.sh"
+    },
+    "kind": "compute",
+    "name": "TrainB",
+    "status": "queued",
+    "effective_status": "queued",
+    "exit_code": null,
+    "priority": 2,
+    "cpus": 4,
+    "mem_mb": 8000,
+    "attempts": 1,
+    "queue_position": 2,
+    "submitted_at_ns": 1767614700000000000,
+    "elapsed_secs": 0
+  },
+  {
+    "job_id": "c0000003",
+    "execute": {
+      "abi": 2,
+      "type": "bash",
+      "label": "python train.py --config r2.yaml"
+    },
+    "kind": "compute",
+    "parent": "c0000001",
+    "name": "exp",
+    "desc": "r2",
+    "status": "queued",
+    "effective_status": "queued",
+    "exit_code": null,
+    "attempts": 1,
+    "queue_position": 3,
+    "submitted_at_ns": 1767614960000000000,
+    "elapsed_secs": 0
   }
 ]
 

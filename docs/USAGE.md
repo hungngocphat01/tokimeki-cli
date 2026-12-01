@@ -202,7 +202,9 @@ object, for programs; the [Python package](https://github.com/hungngocphat01/tok
 submits its jobs this way. A script job looks like
 `{"abi": 2, "type": "bash", "script_file": "train.sh", "group": "g"}`; the
 other fields have the same names as the flags, and flags given on the command
-line win.
+line win. The optional JSON field `env_vars` supplies environment overrides,
+for example `"env_vars": {"OMP_NUM_THREADS": "4"}`. These values are stored
+in the job metadata.
 
 ---
 
@@ -256,8 +258,8 @@ tok group alexnet-lr-01 --json   # the same report for scripts
 ## Following jobs
 
 ```bash
-tok ps                 # running and queued jobs
-tok ps -a              # all jobs, finished ones first
+tok ps                 # running by full group name, coordinator first, then earliest start
+tok ps -a              # all jobs, running first and waiting last
 tok ps -w gpu01        # one runner's jobs
 tok job 3f2a9c01       # details and the script
 tok watch 3f2a9c01     # wait; exits with the job's exit code (--timeout 5m to give up)
